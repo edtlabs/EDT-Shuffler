@@ -237,6 +237,13 @@ purge, CSV parsing with quotes, and demo seed idempotency.
 - `docs/CAPACITY.md` has sizing for 1k / 10k / 100k members and why the last one
   is a Spotify-access problem before it is a server problem.
 
+## Report a bug
+
+Found a problem with EDT-Shuffler? Open an issue at
+<https://git.edt-labs.xyz/cybertr0n/EDT-Shuffler/issues/new> (free account on git.edt-labs.xyz).
+Say what device and version you have, what you did, and what happened; a screenshot or log helps.
+No account? Email noreply@example.invalid.
+
 ## Licence
 
 MIT. Spotify, Google and Stripe are trademarks of their owners; this
