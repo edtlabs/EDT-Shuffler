@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EDT-Shuffler — a shuffle that shares the aux</title>
+    <meta name="description" content="A fair, explainable playlist shuffler for Spotify, with a 70–175 BPM Party mode for DJs and private events." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b6ff3f'/%3E%3Cpath d='M8 20V12M13 24V8M18 22V10M23 18V14' stroke='%230a0a0c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="EDT-Shuffler home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">EDT-Shuffler</span>
+      </a>
+      <nav class="tabs" id="tabs" hidden aria-label="Sections">
+        <button class="tab is-active" data-action="view" data-view="shuffle">Shuffle</button>
+        <button class="tab" data-action="view" data-view="party">Party</button>
+        <button class="tab" data-action="view" data-view="account">Account</button>
+      </nav>
+      <div class="topbar-right" id="account-chip"></div>
+    </header>
+
+    <main id="app" aria-live="polite">
+      <div class="loading">Loading…</div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        EDT-Shuffler reorders what you already have. It never streams, stores or mixes audio.
+      </p>
+      <p class="footer-dim">
+        Spotify playback needs Premium and an open device. This build is open source (MIT); read
+        <code>docs/PLATFORM-CONSTRAINTS.md</code> before you point it at real accounts.
+      </p>
+    </footer>
+
+    <div class="toast" id="toast" hidden></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

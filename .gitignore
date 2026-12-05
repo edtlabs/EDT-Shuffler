@@ -1,0 +1,10 @@
+.env
+.env.local
+.app-secret
+data/
+*.db
+*.db-wal
+*.db-shm
+node_modules/
+coverage/
+.DS_Store

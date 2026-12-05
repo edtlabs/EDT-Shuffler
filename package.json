@@ -1,0 +1,25 @@
+{
+  "name": "edt-shuffler",
+  "version": "0.1.0",
+  "description": "Fair, explainable playlist shuffler for Spotify with a BPM-tuned Party mode. Zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite src/server.mjs",
+    "dev": "node --experimental-sqlite --watch src/server.mjs",
+    "test": "node --experimental-sqlite --test test/*.test.mjs",
+    "reminders": "node --experimental-sqlite src/jobs/reminders.mjs",
+    "import-bpm": "node --experimental-sqlite src/jobs/import-bpm.mjs"
+  },
+  "keywords": [
+    "spotify",
+    "shuffle",
+    "playlist",
+    "bpm",
+    "dj",
+    "self-hosted"
+  ]
+}

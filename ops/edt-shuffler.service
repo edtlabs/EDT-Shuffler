@@ -1,0 +1,30 @@
+# Sample systemd unit. This is NOT installed by anything in this repo.
+# Copy to /etc/systemd/system/edt-shuffler.service on the host, review, then enable.
+[Unit]
+Description=EDT-Shuffler — fair playlist shuffler
+Documentation=https://github.com/your-org/edt-shuffler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=edt-shuffler
+Group=edt-shuffler
+WorkingDirectory=/srv/edt-shuffler
+EnvironmentFile=/srv/edt-shuffler/.env
+# --experimental-sqlite is required on Node 22; it is unflagged in newer releases.
+ExecStart=/usr/bin/node --experimental-sqlite src/server.mjs
+Restart=on-failure
+RestartSec=3
+
+# The app binds 127.0.0.1 by default; put Caddy/nginx in front for TLS.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/edt-shuffler/data
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target
